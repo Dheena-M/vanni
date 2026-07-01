@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vaani — Rūpantar Design System · ZEAL M2 Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141B2E;
+    --ink-2:#1F2A47;
+    --ink-3:#2B3A5E;
+    --paper:#FBF6EC;
+    --paper-2:#F1EAD9;
+    --paper-3:#E7DEC7;
+    --marigold:#E8A33D;
+    --marigold-dark:#8C5A15;
+    --marigold-soft:#FBE8C8;
+    --terracotta:#C1502E;
+    --terracotta-dark:#7A2F17;
+    --terracotta-soft:#F6DCD1;
+    --sage:#3F6D5F;
+    --sage-dark:#22392F;
+    --sage-soft:#DCEAE4;
+    --text-dark:#F4EEDF;
+    --text-light:#241C16;
+    --muted:#8C8477;
+    --muted-dark:#B9B29E;
+    --radius-lg:20px;
+    --radius-md:12px;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper-2);
+    font-family:var(--font-body);
+    color:var(--text-light);
+    padding:32px 16px 64px;
+  }
+  .wrap{max-width:1120px; margin:0 auto;}
+
+  .masthead{text-align:center; margin-bottom:28px;}
+  .masthead .kicker{
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--marigold-dark); font-weight:600; margin-bottom:8px;
+  }
+  .masthead h1{
+    font-family:var(--font-display); font-size:32px; font-weight:700;
+    color:var(--ink); margin-bottom:6px;
+  }
+  .masthead p{color:var(--muted); font-size:14px;}
+
+  .nav{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:8px;
+    margin-bottom:32px;
+  }
+  .nav button{
+    font-family:var(--font-body); font-size:13px; font-weight:600;
+    padding:9px 16px; border-radius:100px; border:1.5px solid var(--paper-3);
+    background:var(--paper); color:var(--text-light); cursor:pointer;
+    transition:all .15s ease;
+  }
+  .nav button:hover{border-color:var(--marigold);}
+  .nav button.active{
+    background:var(--ink); color:var(--text-dark); border-color:var(--ink);
+  }
+
+  .stage{
+    display:flex; justify-content:center; margin-bottom:40px;
+  }
+  .phone{
+    width:360px; height:740px; background:var(--paper);
+    border-radius:44px; border:10px solid var(--ink);
+    overflow:hidden; position:relative; box-shadow:0 24px 48px rgba(20,27,46,0.18);
+  }
+  .notch{
+    position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:120px; height:22px; background:var(--ink); border-radius:0 0 16px 16px; z-index:5;
+  }
+  .screen{display:none; width:100%; height:100%; flex-direction:column;}
+  .screen.active{display:flex;}
+
+  /* Onboarding shared */
+  .ob-dark{background:radial-gradient(circle at 50% 22%, var(--ink-3) 0%, var(--ink) 62%);}
+  .ob-light{background:var(--paper);}
+  .ob-content{flex:1; display:flex; flex-direction:column; padding:56px 28px 28px; position:relative;}
+  .ob-progress{
+    display:flex; gap:6px; padding:0 28px; margin-top:14px;
+  }
+  .ob-progress span{flex:1; height:3px; border-radius:2px; background:var(--paper-3);}
+  .ob-progress span.done{background:var(--marigold);}
+
+  /* Screen 1: welcome */
+  .rings{width:220px; height:220px; margin:24px auto 0;}
+  .wordmark{
+    font-family:var(--font-display); font-size:44px; font-weight:700;
+    color:var(--text-dark); text-align:center; margin-top:auto;
+    letter-spacing:-0.01em;
+  }
+  .tagline{
+    text-align:center; color:var(--marigold); font-size:14px; font-weight:500;
+    margin-top:8px; letter-spacing:0.02em;
+  }
+  .ob-sub{
+    text-align:center; color:#AEB6CC; font-size:13px; margin-top:14px; line-height:1.6;
+  }
+  .cta{
+    margin-top:28px; width:100%; padding:15px; border:none; border-radius:100px;
+    background:var(--marigold); color:var(--text-light); font-family:var(--font-body);
+    font-weight:600; font-size:15px; cursor:pointer;
+  }
+  .cta.ghost{
+    background:transparent; border:1.5px solid rgba(244,238,223,0.3); color:var(--text-dark);
+    margin-top:10px;
+  }
+  .cta.dark{background:var(--ink); color:var(--text-dark);}
+
+  /* Screen 2: language wheel */
+  .ob-title{font-family:var(--font-display); font-size:22px; font-weight:600; color:var(--ink); text-align:center;}
+  .ob-desc{font-size:13px; color:var(--muted); text-align:center; margin-top:6px;}
+  .wheel{
+    position:relative; width:280px; height:280px; margin:20px auto 0;
+  }
+  .wheel-center{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:76px; height:76px; border-radius:50%; background:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text-dark); font-family:var(--font-display); font-size:11px; font-weight:600; text-align:center;
+  }
+  .lang-chip{
+    position:absolute; width:52px; height:52px; border-radius:50%;
+    background:var(--paper); border:1.5px solid var(--paper-3);
+    display:flex; align-items:center; justify-content:center;
+    font-size:19px; font-weight:600; color:var(--ink); cursor:pointer;
+  }
+  .lang-chip.sel{background:var(--marigold); border-color:var(--marigold-dark); color:var(--text-light);}
+  .lang-chip span.lbl{
+    position:absolute; bottom:-16px; font-size:9px; font-weight:500; color:var(--muted);
+    white-space:nowrap; font-family:var(--font-body);
+  }
+
+  /* Screen 3: capability tiers */
+  .tier-card{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px; border-radius:var(--radius-md); border:1.5px solid var(--paper-3);
+    margin-top:12px; background:var(--paper);
+  }
+  .tier-card.sel{border-color:var(--marigold); background:var(--marigold-soft);}
+  .tier-name{font-family:var(--font-display); font-weight:600; font-size:15px;}
+  .tier-meta{font-size:11px; color:var(--muted); margin-top:2px;}
+  .tier-radio{
+    width:20px; height:20px; border-radius:50%; border:2px solid var(--paper-3); flex-shrink:0;
+  }
+  .tier-card.sel .tier-radio{border-color:var(--marigold-dark); background:var(--marigold-dark);}
+
+  /* Screen 4: privacy explainer */
+  .priv-row{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding:14px 0; border-bottom:1px solid var(--paper-3); gap:12px;
+  }
+  .priv-row h4{font-size:14px; font-weight:600; margin-bottom:3px;}
+  .priv-row p{font-size:12px; color:var(--muted); line-height:1.5;}
+  .toggle{
+    width:42px; height:24px; border-radius:100px; background:var(--paper-3); position:relative; flex-shrink:0; cursor:pointer;
+  }
+  .toggle.on{background:var(--sage);}
+  .toggle::after{
+    content:''; position:absolute; top:3px; left:3px; width:18px; height:18px;
+    border-radius:50%; background:var(--paper); transition:all .15s ease;
+  }
+  .toggle.on::after{left:21px;}
+
+  /* Home / chat */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:52px 20px 12px; background:var(--paper);
+  }
+  .topbar .who{font-family:var(--font-display); font-weight:600; font-size:16px;}
+  .offline-pill{
+    display:flex; align-items:center; gap:6px; padding:5px 10px; border-radius:100px;
+    background:var(--sage-soft); color:var(--sage-dark); font-size:11px; font-weight:600;
+  }
+  .offline-pill .dot{width:6px; height:6px; border-radius:50%; background:var(--sage);}
+  .chat-body{flex:1; padding:8px 16px; overflow-y:auto; display:flex; flex-direction:column; gap:12px;}
+  .bubble{
+    max-width:78%; padding:11px 14px; border-radius:16px; font-size:13.5px; line-height:1.5;
+  }
+  .bubble.user{
+    align-self:flex-end; background:var(--marigold); color:var(--text-light); border-bottom-right-radius:4px;
+  }
+  .bubble.assist{
+    align-self:flex-start; background:var(--paper-2); color:var(--text-light); border-bottom-left-radius:4px;
+  }
+  .bubble.tamil{font-family:'Noto Sans Tamil', var(--font-body); font-size:14px;}
+  .input-bar{
+    display:flex; align-items:center; gap:8px; padding:12px 16px 22px; background:var(--paper);
+    border-top:1px solid var(--paper-3);
+  }
+  .input-bar input{
+    flex:1; border:none; background:var(--paper-2); border-radius:100px; padding:10px 16px; font-size:13px; font-family:var(--font-body);
+  }
+  .mic-btn{
+    width:38px; height:38px; border-radius:50%; background:var(--ink); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; color:var(--text-dark); font-size:15px;
+  }
+
+  /* Library */
+  .list-screen{padding:52px 20px 20px; overflow-y:auto;}
+  .list-screen h2{font-family:var(--font-display); font-size:20px; font-weight:600; margin-bottom:16px;}
+  .lib-item{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:13px 0; border-bottom:1px solid var(--paper-3);
+  }
+  .lib-item h4{font-size:13.5px; font-weight:600;}
+  .lib-item p{font-size:11px; color:var(--muted); margin-top:2px;}
+  .lib-tag{
+    font-size:10px; font-weight:600; padding:3px 8px; border-radius:100px;
+    background:var(--sage-soft); color:var(--sage-dark);
+  }
+  .model-row{
+    margin-top:22px; padding:14px; border-radius:var(--radius-md); background:var(--ink); color:var(--text-dark);
+  }
+  .model-row .mr-top{display:flex; justify-content:space-between; align-items:center;}
+  .model-row h4{font-family:var(--font-display); font-size:14px; font-weight:600;}
+  .model-row p{font-size:11px; color:var(--muted-dark); margin-top:4px;}
+  .swap-btn{
+    font-size:11px; font-weight:600; padding:6px 12px; border-radius:100px;
+    background:var(--marigold); color:var(--text-light); border:none;
+  }
+
+  /* Settings */
+  .set-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 0; border-bottom:1px solid var(--paper-3);
+  }
+  .set-row .sl{font-size:13.5px; font-weight:500;}
+  .set-row .sv{font-size:12px; color:var(--muted);}
+
+  /* Privacy screen */
+  .enc-card{
+    background:var(--ink); color:var(--text-dark); border-radius:var(--radius-md);
+    padding:16px; margin-top:6px;
+  }
+  .enc-card .row{display:flex; justify-content:space-between; padding:7px 0; font-size:12px; border-bottom:1px solid rgba(244,238,223,0.1);}
+  .enc-card .row:last-child{border:none;}
+  .enc-card .row span:first-child{color:var(--muted-dark);}
+  .purge-btn{
+    width:100%; margin-top:16px; padding:13px; border-radius:100px; border:1.5px solid var(--terracotta);
+    background:var(--terracotta-soft); color:var(--terracotta-dark); font-weight:600; font-size:13.5px;
+  }
+
+  /* Design tokens documentation */
+  .doc{
+    background:var(--paper); border-radius:var(--radius-lg); padding:32px; margin-top:8px;
+    border:1px solid var(--paper-3);
+  }
+  .doc h2{font-family:var(--font-display); font-size:20px; font-weight:600; margin-bottom:4px;}
+  .doc .sub{font-size:13px; color:var(--muted); margin-bottom:24px;}
+  .doc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .doc-block h3{font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--marigold-dark); font-weight:700; margin-bottom:12px;}
+  .swatch-row{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+  .swatch{width:28px; height:28px; border-radius:8px; flex-shrink:0; border:1px solid rgba(0,0,0,0.08);}
+  .swatch-row .lbl{font-size:12px; font-weight:600;}
+  .swatch-row .hex{font-size:11px; color:var(--muted); font-family:monospace;}
+  .type-sample{margin-bottom:14px;}
+  .type-sample .name{font-size:11px; color:var(--muted); margin-bottom:3px;}
+  .type-sample .demo{font-family:var(--font-display); font-size:22px; font-weight:600;}
+  .type-sample .demo.body{font-family:var(--font-body); font-size:14px; font-weight:400;}
+  .script-row{display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:15px;}
+  .script-row .fam{font-size:10px; color:var(--muted); min-width:130px;}
+
+  @media (max-width:760px){
+    .doc-grid{grid-template-columns:1fr;}
+    .phone{width:320px; height:660px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="kicker">ZEAL · M2 — Branding &amp; UI</div>
+    <h1>Vaani — Rūpantar Design System</h1>
+    <p>An Indic-native design language replacing Material Design for BrahmEdge · on-device, offline-first, 12-language ready</p>
+  </div>
+
+  <div class="nav" id="nav">
+    <button data-t="s1" class="active">1 · Welcome</button>
+    <button data-t="s2">2 · Language</button>
+    <button data-t="s3">3 · Capability</button>
+    <button data-t="s4">4 · Privacy</button>
+    <button data-t="s5">Home / chat</button>
+    <button data-t="s6">Library</button>
+    <button data-t="s7">Settings</button>
+    <button data-t="s8">Privacy screen</button>
+  </div>
+
+  <div class="stage">
+    <div class="phone">
+      <div class="notch"></div>
+
+      <!-- SCREEN 1: WELCOME -->
+      <div class="screen active ob-dark" id="s1">
+        <div class="ob-content">
+          <svg class="rings" viewBox="0 0 220 220">
+            <circle cx="110" cy="110" r="98" fill="none" stroke="#E8A33D" stroke-opacity="0.25" stroke-width="1.5"/>
+            <circle cx="110" cy="110" r="76" fill="none" stroke="#E8A33D" stroke-opacity="0.4" stroke-width="1.5"/>
+            <circle cx="110" cy="110" r="54" fill="none" stroke="#E8A33D" stroke-opacity="0.6" stroke-width="1.5"/>
+            <circle cx="110" cy="110" r="32" fill="#E8A33D"/>
+            <circle cx="110" cy="110" r="32" fill="none" stroke="#F4EEDF" stroke-width="1" stroke-opacity="0.4"/>
+          </svg>
+          <div class="wordmark">Vaani</div>
+          <div class="tagline">Your voice. Offline. Yours.</div>
+          <div class="ob-sub">An on-device AI companion built for India's languages — no data ever leaves your phone.</div>
+          <button class="cta">Get started</button>
+          <button class="cta ghost">I already have an account</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: LANGUAGE WHEEL -->
+      <div class="screen ob-light" id="s2">
+        <div class="ob-content" style="padding-top:56px;">
+          <div class="ob-title">Choose your language</div>
+          <div class="ob-desc">Tap to select. You can add more later.</div>
+          <div class="wheel" id="wheel">
+            <div class="wheel-center">Vaani</div>
+          </div>
+          <button class="cta dark" style="margin-top:auto;">Continue</button>
+        </div>
+        <div class="ob-progress"><span class="done"></span><span class="done"></span><span></span><span></span></div>
+        <div style="height:24px;"></div>
+      </div>
+
+      <!-- SCREEN 3: CAPABILITY TIER -->
+      <div class="screen ob-light" id="s3">
+        <div class="ob-content" style="padding-top:56px;">
+          <div class="ob-title">Pick your model tier</div>
+          <div class="ob-desc">Based on your device, we recommend Standard.</div>
+          <div class="tier-card">
+            <div><div class="tier-name">Lite</div><div class="tier-meta">480 MB · fastest, basic reasoning</div></div>
+            <div class="tier-radio"></div>
+          </div>
+          <div class="tier-card sel">
+            <div><div class="tier-name">Standard</div><div class="tier-meta">1.6 GB · Gemma 2B, balanced</div></div>
+            <div class="tier-radio"></div>
+          </div>
+          <div class="tier-card">
+            <div><div class="tier-name">Pro</div><div class="tier-meta">3.1 GB · needs 6 GB+ RAM device</div></div>
+            <div class="tier-radio"></div>
+          </div>
+          <button class="cta dark" style="margin-top:auto;">Continue</button>
+        </div>
+        <div class="ob-progress"><span class="done"></span><span class="done"></span><span class="done"></span><span></span></div>
+        <div style="height:24px;"></div>
+      </div>
+
+      <!-- SCREEN 4: PRIVACY EXPLAINER -->
+      <div class="screen ob-light" id="s4">
+        <div class="ob-content" style="padding-top:56px;">
+          <div class="ob-title">Your data stays here</div>
+          <div class="ob-desc">Vaani runs entirely on this device.</div>
+          <div style="margin-top:18px;">
+            <div class="priv-row">
+              <div><h4>Ephemeral mode</h4><p>Nothing is written to disk — chats vanish when closed.</p></div>
+              <div class="toggle" id="ephToggle"></div>
+            </div>
+            <div class="priv-row">
+              <div><h4>Zero-write proof</h4><p>Verify no background logging with one tap in Settings.</p></div>
+            </div>
+            <div class="priv-row">
+              <div><h4>One-tap purge</h4><p>Instantly erase all data and encryption keys.</p></div>
+            </div>
+          </div>
+          <button class="cta" style="margin-top:auto;">Start chatting</button>
+        </div>
+        <div class="ob-progress"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span></div>
+        <div style="height:24px;"></div>
+      </div>
+
+      <!-- SCREEN 5: HOME / CHAT -->
+      <div class="screen" id="s5">
+        <div class="topbar">
+          <div class="who">Vaani</div>
+          <div class="offline-pill"><span class="dot"></span>Offline · on-device</div>
+        </div>
+        <div class="chat-body">
+          <div class="bubble assist">Vanakkam! Ask me anything — I work fully offline.</div>
+          <div class="bubble user">என் அப்பாவுக்கு பிறந்தநாள் வாழ்த்து எழுது</div>
+          <div class="bubble assist tamil">அன்பான அப்பா, பிறந்தநாள் வாழ்த்துக்கள்! உங்கள் அன்பும் ஆதரவும் எப்போதும் எங்களுக்கு வழிகாட்டி...</div>
+          <div class="bubble user">Shorter, and in English too</div>
+          <div class="bubble assist">Dear Appa, happy birthday! Thank you for your endless love and guidance.</div>
+        </div>
+        <div class="input-bar">
+          <input type="text" placeholder="Type in any language…" readonly>
+          <div class="mic-btn">●</div>
+        </div>
+      </div>
+
+      <!-- SCREEN 6: LIBRARY -->
+      <div class="screen" id="s6">
+        <div class="list-screen">
+          <h2>Library</h2>
+          <div class="lib-item">
+            <div><h4>Birthday message — Tamil</h4><p>Today · 4 messages</p></div>
+            <span class="lib-tag">Saved</span>
+          </div>
+          <div class="lib-item">
+            <div><h4>Homework help — Hindi</h4><p>Yesterday · 12 messages</p></div>
+            <span class="lib-tag">Saved</span>
+          </div>
+          <div class="lib-item">
+            <div><h4>Recipe translation — Telugu</h4><p>2 days ago · 6 messages</p></div>
+            <span class="lib-tag">Saved</span>
+          </div>
+          <div class="lib-item">
+            <div><h4>Quick question</h4><p>3 days ago · ephemeral, not saved</p></div>
+          </div>
+          <div class="model-row">
+            <div class="mr-top">
+              <h4>Gemma 2B — Standard</h4>
+              <button class="swap-btn">Swap model</button>
+            </div>
+            <p>1.6 GB on device · v1.0.3 · verified checksum</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 7: SETTINGS -->
+      <div class="screen" id="s7">
+        <div class="list-screen">
+          <h2>Settings</h2>
+          <div class="set-row"><span class="sl">Language</span><span class="sv">Tamil, Hindi +2 ›</span></div>
+          <div class="set-row"><span class="sl">Model tier</span><span class="sv">Standard ›</span></div>
+          <div class="set-row"><span class="sl">Theme</span><span class="sv">System ›</span></div>
+          <div class="set-row"><span class="sl">Storage used</span><span class="sv">1.8 GB ›</span></div>
+          <div class="set-row"><span class="sl">Voice input</span><span class="sv">On ›</span></div>
+          <div class="set-row"><span class="sl">Privacy</span><span class="sv">›</span></div>
+          <div class="set-row"><span class="sl">About Vaani</span><span class="sv">v1.0.0 ›</span></div>
+        </div>
+      </div>
+
+      <!-- SCREEN 8: PRIVACY DETAIL -->
+      <div class="screen" id="s8">
+        <div class="list-screen">
+          <h2>Privacy &amp; security</h2>
+          <div class="enc-card">
+            <div class="row"><span>Encryption</span><span>AES-256, active</span></div>
+            <div class="row"><span>Key storage</span><span>Secure enclave</span></div>
+            <div class="row"><span>Network calls</span><span>0 in last 30 days</span></div>
+            <div class="row"><span>Auth method</span><span>Passkey + biometric</span></div>
+          </div>
+          <button class="purge-btn">Purge all data &amp; keys</button>
+          <div class="priv-row" style="margin-top:6px;">
+            <div><h4>Network call audit</h4><p>Review every outbound request Vaani has ever made.</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="doc">
+    <h2>Rūpantar — token documentation</h2>
+    <div class="sub">The system underneath Vaani. Every screen above is built only from these tokens.</div>
+    <div class="doc-grid">
+      <div class="doc-block">
+        <h3>Color</h3>
+        <div class="swatch-row"><div class="swatch" style="background:#141B2E"></div><div><div class="lbl">Ink</div><div class="hex">#141B2E</div></div></div>
+        <div class="swatch-row"><div class="swatch" style="background:#E8A33D"></div><div><div class="lbl">Marigold</div><div class="hex">#E8A33D</div></div></div>
+        <div class="swatch-row"><div class="swatch" style="background:#C1502E"></div><div><div class="lbl">Terracotta</div><div class="hex">#C1502E</div></div></div>
+        <div class="swatch-row"><div class="swatch" style="background:#3F6D5F"></div><div><div class="lbl">Sage</div><div class="hex">#3F6D5F</div></div></div>
+        <div class="swatch-row"><div class="swatch" style="background:#FBF6EC; border:1px solid #E7DEC7"></div><div><div class="lbl">Paper</div><div class="hex">#FBF6EC</div></div></div>
+      </div>
+      <div class="doc-block">
+        <h3>Typography</h3>
+        <div class="type-sample"><div class="name">Display · Space Grotesk 600</div><div class="demo">Vaani</div></div>
+        <div class="type-sample"><div class="name">Body · Inter 400</div><div class="demo body">Your voice, offline, yours — every screen in one language.</div></div>
+      </div>
+      <div class="doc-block">
+        <h3>Script coverage</h3>
+        <div class="script-row"><span class="fam">Noto Sans Devanagari</span><span>नमस्ते</span></div>
+        <div class="script-row"><span class="fam">Noto Sans Tamil</span><span style="font-family:'Noto Sans Tamil'">வணக்கம்</span></div>
+        <div class="script-row"><span class="fam">Noto Sans Telugu</span><span style="font-family:'Noto Sans Telugu'">నమస్కారం</span></div>
+        <div class="script-row"><span class="fam">Noto Sans Bengali</span><span style="font-family:'Noto Sans Bengali'">নমস্কার</span></div>
+        <div class="script-row"><span class="fam">Noto Sans Gurmukhi</span><span style="font-family:'Noto Sans Gurmukhi'">ਸਤ ਸ੍ਰੀ ਅਕਾਲ</span></div>
+        <div class="script-row"><span class="fam">Noto Nastaliq Urdu (RTL)</span><span style="font-family:'Noto Nastaliq Urdu'" dir="rtl">السلام علیکم</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var langs = [
+    {l:'हिं', n:'Hindi'}, {l:'த', n:'Tamil'}, {l:'తె', n:'Telugu'}, {l:'ಕ', n:'Kannada'},
+    {l:'മ', n:'Malayalam'}, {l:'বা', n:'Bengali'}, {l:'म', n:'Marathi'}, {l:'ગુ', n:'Gujarati'},
+    {l:'ਪੰ', n:'Punjabi'}, {l:'ଓ', n:'Odia'}, {l:'اُ', n:'Urdu'}, {l:'A', n:'English'}
+  ];
+  var wheel = document.getElementById('wheel');
+  var R = 110, CX = 140, CY = 140;
+  langs.forEach(function(item, i){
+    var angle = (i / langs.length) * 2 * Math.PI - Math.PI/2;
+    var x = CX + R * Math.cos(angle) - 26;
+    var y = CY + R * Math.sin(angle) - 26;
+    var chip = document.createElement('div');
+    chip.className = 'lang-chip' + (i < 2 ? ' sel' : '');
+    chip.style.left = x + 'px';
+    chip.style.top = y + 'px';
+    chip.innerHTML = item.l + '<span class="lbl">' + item.n + '</span>';
+    chip.addEventListener('click', function(){ chip.classList.toggle('sel'); });
+    wheel.appendChild(chip);
+  });
+
+  var eph = document.getElementById('ephToggle');
+  eph.addEventListener('click', function(){ eph.classList.toggle('on'); });
+
+  var nav = document.querySelectorAll('#nav button');
+  nav.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      nav.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+      document.getElementById(btn.dataset.t).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
